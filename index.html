@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Villanka Rekatama - Architecture & Construction</title>
+    
+    <!-- FONT POPPINS -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ================= VARIABLES & RESET ================= */
+        :root {
+            --primary: #1A2035; 
+            --secondary: #f4f6f8; 
+            --text-main: #333333;
+            --text-light: #666666;
+            --white: #ffffff;
+            --transition: all 0.3s ease;
+             /* Tambahan untuk Footer */
+            --footer-bg: #0f172a;
+            --form-bg: #1e293b;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        html { scroll-behavior: smooth; }
+        body { background-color: var(--white); color: var(--text-main); line-height: 1.6; }
+
+        h2.section-title { color: var(--primary); font-size: 2.5rem; font-weight: 800; text-align: center; }
+        .sub-heading-center { display: block; text-align: center; font-size: 0.9rem; color: var(--text-light); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 10px; font-weight: 600; }
+
+          /* ================= 0. NAVBAR (BARU) ================= */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 10%;
+            background-color: var(--white);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+        }
+        .navbar .logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+        .nav-links a:hover {
+            color: var(--text-light);
+        }
+
+        /* ================= 1. WELCOMING PAGE ================= */
+        .hero { height: 100vh; background: linear-gradient(rgba(26, 32, 53, 0.75), rgba(26, 32, 53, 0.75)), url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2070') center/cover no-repeat fixed; display: flex; align-items: center; padding: 0 10%; color: var(--white); }
+        .hero-content { max-width: 800px; }
+        .hero-content h1 { font-size: 4rem; font-weight: 700; line-height: 1.2; margin-bottom: 20px; animation: fadeInUp 1s ease; }
+        .hero-content p { font-size: 1.2rem; font-weight: 300; margin-bottom: 40px; animation: fadeInUp 1.2s ease; }
+        .btn { padding: 15px 35px; background: var(--white); color: var(--primary); text-decoration: none; font-size: 1.1rem; font-weight: 600; border-radius: 5px; transition: var(--transition); display: inline-block; animation: fadeInUp 1.4s ease; }
+        .btn:hover { background: var(--primary); color: var(--white); box-shadow: 0 10px 20px rgba(0,0,0,0.2); transform: translateY(-3px); }
+
+        /* ================= 2. TENTANG KAMI ================= */
+        .about-section { background-color: var(--white); padding: 100px 10%; min-height: 100vh; display: flex; align-items: center; }
+        .about-container { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; max-width: 1200px; margin: 0 auto; }
+        .sub-heading-left { display: block; font-size: 1rem; color: var(--text-light); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 10px; font-weight: 500; }
+        .about-content h2 { text-align: left; margin-bottom: 20px; font-size: 3rem; color: var(--primary); font-weight: 800; }
+        .about-content p.desc { color: var(--text-light); margin-bottom: 30px; text-align: justify; font-size: 1rem; }
+        .address-block { border-left: 4px solid var(--primary); padding-left: 25px; margin-top: 30px; }
+        .address-block h3 { color: var(--primary); font-size: 1.5rem; margin-bottom: 10px; font-weight: 700;}
+        .address-block p { margin-bottom: 20px; text-align: left; color: var(--text-light); font-size: 0.95rem; }
+        .contact-list { list-style: none; }
+        .contact-list li { display: flex; align-items: center; gap: 15px; margin-bottom: 12px; color: var(--text-main); font-weight: 500; font-size: 0.95rem; }
+        .contact-list svg { width: 20px; height: 20px; stroke: var(--text-light); stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+        .about-image { height: 100%; }
+        .about-image img { width: 100%; height: 100%; min-height: 500px; object-fit: cover; border-radius: 5px; }
+
+        /* ================= 3. KEUNGGULAN KAMI ================= */
+        .keunggulan-section { background-color: var(--secondary); min-height: 100vh; padding: 80px 10%; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+        .keunggulan-section h2.section-title { margin-bottom: 60px; }
+        .features-grid-6 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 50px; max-width: 1200px; width: 100%; }
+        .feature-item { padding: 15px 20px; border-left: 3px solid var(--primary); transition: var(--transition); border-radius: 0 8px 8px 0; background: transparent; }
+        .feature-item:hover { background-color: var(--white); transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,0,0,0.08); border-left-width: 5px; }
+        .feature-item h3 { color: var(--primary); font-size: 1.3rem; margin-bottom: 8px; font-weight: 700; }
+        .feature-item p { color: var(--text-light); font-size: 0.95rem; line-height: 1.5; }
+        .divider-line { width: 100%; max-width: 1200px; margin: 50px 0; border: none; border-top: 1px solid #d4d8dd; }
+        .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; text-align: center; max-width: 1000px; width: 100%; }
+        .stat-item h3 { font-size: 3.5rem; color: var(--primary); font-weight: 800; margin-bottom: 0px; line-height: 1.1; }
+        .stat-item p { color: var(--text-light); font-size: 1.05rem; font-weight: 500; }
+
+        /* ================= PORTOFOLIO SECTION (TAMBAHAN UTK BE) ================= */
+        .portfolio-section { background-color: var(--white); padding: 100px 10%; }
+        .portfolio-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; max-width: 1200px; margin: 40px auto 0; }
+        .portfolio-card { background: var(--white); border-radius: 12px; overflow: hidden; border: 1px solid #eaeaea; transition: var(--transition); cursor: pointer; }
+        .portfolio-card:hover { transform: translateY(-10px); box-shadow: 0 15px 35px rgba(0,0,0,0.08); }
+        .portfolio-image { height: 250px; overflow: hidden; }
+        .portfolio-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        .portfolio-card:hover .portfolio-image img { transform: scale(1.05); }
+        .portfolio-info { padding: 25px; text-align: center; }
+        .portfolio-info h3 { color: var(--primary); font-size: 1.2rem; font-weight: 700; margin-bottom: 5px; }
+        .portfolio-info p { color: var(--text-light); font-size: 0.95rem; }
+
+        /* ================= 4. KATALOG & HARGA ================= */
+        .katalog-section { background-color: var(--white); padding: 100px 10%; }
+        .katalog-header { text-align: center; max-width: 800px; margin: 0 auto 60px auto; }
+        .katalog-header p { color: var(--text-light); font-size: 1.05rem; margin-top: 15px;}
+        .category-wrapper { max-width: 1200px; margin: 0 auto; margin-bottom: 80px; }
+        .category-title { color: var(--primary); font-size: 2rem; font-weight: 800; margin-bottom: 20px; display: flex; align-items: center; gap: 15px;}
+        .category-title::after { content: ""; flex: 1; height: 2px; background-color: #eaeaea; }
+        .category-desc-box { background-color: var(--secondary); border-left: 4px solid var(--primary); padding: 20px 25px; border-radius: 0 8px 8px 0; margin-bottom: 40px; }
+        .category-desc-box p { color: var(--text-main); font-size: 0.95rem; line-height: 1.8; text-align: justify; }
+        
+        .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        .pricing-card { background: var(--white); border: 1px solid #eaeaea; border-radius: 12px; padding: 40px 30px; transition: var(--transition); position: relative; box-shadow: 0 5px 15px rgba(0,0,0,0.02); overflow: hidden;}
+        .pricing-card::before { content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 5px; background: var(--primary); transition: var(--transition); }
+        .pricing-card:hover { transform: translateY(-10px); box-shadow: 0 15px 35px rgba(0,0,0,0.08); border-color: transparent; }
+        
+        .card-silver::before { background: #94a3b8; } 
+        .card-gold::before { background: #eab308; }   
+        .card-platinum::before { background: #334155; }
+
+        .pricing-card h4 { font-size: 1.5rem; color: var(--primary); font-weight: 700; margin-bottom: 5px; text-transform: uppercase;}
+        .pricing-card .price { font-size: 1.8rem; color: var(--text-main); font-weight: 800; margin-bottom: 25px; padding-bottom: 25px; border-bottom: 1px solid #eaeaea; }
+        .pricing-card p.termasuk { font-weight: 600; margin-bottom: 15px; color: var(--text-main); }
+        .pricing-card ul { list-style: none; }
+        .pricing-card ul li { position: relative; padding-left: 30px; margin-bottom: 12px; color: var(--text-light); font-size: 0.95rem; line-height: 1.5; }
+        .pricing-card ul li::before { content: "✓"; position: absolute; left: 0; top: 0; color: #10b981; font-weight: 800; font-size: 1.1rem; }
+
+        /* ================= 4.5 PROSEDUR PEMESANAN ================= */
+        .procedure-wrapper {
+            background-color: var(--white);
+            border: 1px solid #eaeaea;
+            border-radius: 12px;
+            padding: 50px;
+            margin-top: 60px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+        }
+
+        .procedure-title {
+            text-align: center;
+            font-size: 1.8rem;
+            color: var(--text-main);
+            font-weight: 400;
+            margin-bottom: 50px;
+            line-height: 1.3;
+        }
+        
+        .procedure-title span {
+            font-weight: 800;
+            color: var(--primary);
+            font-size: 2.2rem;
+            display: block;
+        }
+
+        .procedure-step { display: flex; gap: 25px; margin-bottom: 40px; }
+        .procedure-step:last-child { margin-bottom: 0; }
+
+        .step-number {
+            flex-shrink: 0; width: 50px; height: 50px; background-color: var(--primary);
+            color: var(--white); border-radius: 50%; display: flex; align-items: center;
+            justify-content: center; font-size: 1.5rem; font-weight: 800;
+        }
+
+        .step-content h5 { font-size: 1.3rem; color: var(--primary); font-weight: 800; margin-bottom: 2px; text-transform: uppercase; }
+        .step-content .termin { font-size: 1.1rem; color: var(--text-main); font-weight: 700; margin-bottom: 10px; }
+        .step-content p { color: var(--text-light); font-size: 0.95rem; line-height: 1.6; text-align: justify; }
+
+        .procedure-footer {
+            margin-top: 50px; padding-top: 30px; border-top: 1px dashed #ccc; text-align: center;
+            font-size: 0.95rem; color: var(--text-main); line-height: 1.6;
+        }
+
+        /* ================= 5. SIMULASI PERHITUNGAN ================= */
+        .simulasi-section { background-color: var(--secondary); padding: 80px 10%; }
+        .simulasi-section h2.section-title { margin-bottom: 40px; }
+        .simulasi-card { background-color: var(--white); max-width: 750px; margin: 0 auto; border-radius: 15px; box-shadow: 0 15px 40px rgba(0,0,0,0.05); padding: 40px 50px; border-top: 5px solid var(--primary); }
+        .simulasi-block { text-align: center; }
+        .simulasi-block p.step-title { color: var(--primary); font-weight: 700; font-size: 1.2rem; margin-bottom: 15px; }
+        .simulasi-block p.step-text { color: var(--text-light); font-size: 1.05rem; margin-bottom: 8px; letter-spacing: 0.5px; }
+        .simulasi-block .step-result { display: inline-block; background-color: #f1f5f9; color: var(--text-main); font-weight: 600; padding: 10px 20px; border-radius: 8px; margin-top: 10px; font-size: 1.1rem; }
+        .simulasi-divider { display: flex; align-items: center; text-align: center; margin: 30px 0; color: #ccc; }
+        .simulasi-divider::before, .simulasi-divider::after { content: ''; flex: 1; border-bottom: 1px dashed #ccc; }
+        .highlight-result { background-color: var(--primary) !important; color: var(--white) !important; font-size: 1.2rem !important; padding: 15px 25px !important; box-shadow: 0 5px 15px rgba(26, 32, 53, 0.2); width: 100%; }
+
+        /* ================= 6. PAKET KONSTRUKSI ================= */
+        .konstruksi-section { background-color: var(--white); padding: 100px 10%; padding-bottom: 50px;}
+
+        /* ================= 8. CTA & FOOTER ================= */
+        .cta-section { padding: 80px 10%; background-color: var(--white); }
+        .cta-box { background-color: var(--primary); border-radius: 15px; padding: 60px 40px; text-align: center; color: var(--white); max-width: 1000px; margin: 0 auto; }
+        .cta-box h2 { font-size: 2.5rem; font-weight: 800; margin-bottom: 20px; }
+        .cta-box p { font-size: 1.1rem; margin-bottom: 40px; opacity: 0.9; max-width: 600px; margin-left: auto; margin-right: auto; }
+        .cta-btn { display: inline-flex; align-items: center; gap: 12px; background-color: var(--white); color: var(--primary); text-decoration: none; padding: 18px 40px; border-radius: 5px; font-weight: 700; transition: var(--transition); }
+        
+        .footer-section { background-color: var(--footer-bg); color: var(--white); padding: 100px 10% 40px; }
+        .footer-container { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; max-width: 1200px; margin: 0 auto; }
+        .footer-info h2 { font-size: 2.8rem; line-height: 1.2; margin-bottom: 30px; font-weight: 800; }
+        .footer-info p.desc { color: #94a3b8; margin-bottom: 40px; }
+        .contact-details { list-style: none; }
+        .contact-details li { display: flex; align-items: flex-start; gap: 15px; margin-bottom: 25px; color: #cbd5e1; }
+        .contact-details svg { width: 24px; height: 24px; stroke: var(--white); fill: none; stroke-width: 2; margin-top: 3px; }
+        .contact-details .text h4 { font-size: 0.9rem; color: #94a3b8; margin-bottom: 2px; }
+        
+        .contact-form-card { background-color: var(--form-bg); padding: 40px; border-radius: 12px; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; color: #cbd5e1; margin-bottom: 8px; font-size: 0.9rem; }
+        .form-group input, .form-group textarea { width: 100%; padding: 12px 15px; background: var(--footer-bg); border: 1px solid #334155; border-radius: 5px; color: white; outline: none; }
+        .form-group textarea { height: 120px; resize: none; }
+        .form-group input:focus, .form-group textarea:focus { border-color: #94a3b8; box-shadow: 0 0 0 3px rgba(148, 163, 184, 0.2); }
+        .submit-btn { width: 100%; padding: 15px; background: var(--white); color: var(--primary); border: none; border-radius: 5px; font-weight: 700; cursor: pointer; transition: var(--transition); font-size: 1rem; }
+        
+        .footer-bottom { margin-top: 80px; padding-top: 30px; border-top: 1px solid #334155; display: flex; justify-content: space-between; align-items: center; }
+        .footer-logo { font-size: 1.8rem; font-weight: 800; letter-spacing: -1px; }
+        .copyright { color: #94a3b8; font-size: 0.85rem; }
+
+        /* ================= 7. DETAIL MATERIAL (TABS) ================= */
+        .detail-konstruksi-section { background-color: var(--white); padding: 20px 10% 100px 10%; }
+        
+        .tabs-container { max-width: 1200px; margin: 0 auto; background: #fafafa; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.03); border: 1px solid #eaeaea; }
+        .tabs-header { display: flex; background: #f1f5f9; border-bottom: 1px solid #eaeaea; }
+        .tab-btn { flex: 1; padding: 20px; text-align: center; font-size: 1.2rem; font-weight: 700; color: #94a3b8; border: none; background: transparent; cursor: pointer; transition: var(--transition); border-bottom: 4px solid transparent; }
+        .tab-btn:hover { background: #e2e8f0; color: var(--primary); }
+        .tab-btn.active { background: #fafafa; color: var(--primary); }
+        #btn-silver.active { border-bottom-color: #94a3b8; }
+        #btn-gold.active { border-bottom-color: #eab308; }
+        #btn-platinum.active { border-bottom-color: #334155; }
+
+        .tab-content { display: none; padding: 50px; animation: fadeIn 0.4s ease; }
+        .tab-content.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .detail-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+        .detail-item h5 { color: var(--primary); font-size: 1.1rem; border-bottom: 2px solid #eaeaea; padding-bottom: 10px; margin-bottom: 15px; font-weight: 700; }
+        .detail-item ul { list-style: none; }
+        .detail-item ul li { position: relative; padding-left: 20px; font-size: 0.95rem; color: var(--text-light); margin-bottom: 12px; line-height: 1.5; }
+        .detail-item ul li::before { content: "•"; position: absolute; left: 0; color: var(--primary); font-weight: bold; font-size: 1.2rem; line-height: 1.2; }
+
+        /* ================= RESPONSIVE ================= */
+        @media (max-width: 1024px) {
+            .hero-content h1 { font-size: 3rem; }
+            .about-container { gap: 40px; }
+            .features-grid-6 { gap: 30px; }
+            .stat-item h3 { font-size: 2.8rem; }
+            .pricing-grid { grid-template-columns: repeat(2, 1fr); }
+            .pricing-card:nth-child(3) { grid-column: span 2; max-width: 50%; justify-self: center; width: 100%; } 
+            .detail-grid { grid-template-columns: repeat(2, 1fr); }
+            /* Tambahan Responsive utk Portofolio */
+            .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            section, .keunggulan-section, .about-section, .katalog-section, .simulasi-section, .konstruksi-section, .detail-konstruksi-section, .portfolio-section { padding: 60px 5%; height: auto; min-height: auto; }
+            .about-container { grid-template-columns: 1fr; }
+            .about-image { order: -1; }
+            .about-image img { min-height: 300px; }
+            .features-grid-6 { grid-template-columns: 1fr; gap: 20px;}
+            .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 30px; }
+            .hero-content h1 { font-size: 2.5rem; }
+            
+            .pricing-grid { grid-template-columns: 1fr; }
+            .pricing-card:nth-child(3) { grid-column: span 1; max-width: 100%; }
+            .simulasi-card { padding: 30px 20px; }
+            .simulasi-block p.step-text { font-size: 0.95rem; }
+            .highlight-result { font-size: 1rem !important; padding: 12px !important; }
+
+            .procedure-wrapper { padding: 30px 20px; }
+            .procedure-step { flex-direction: column; gap: 15px; text-align: center; align-items: center;}
+            .step-content p { text-align: center; }
+
+            .tabs-header { flex-direction: column; }
+            .tab-btn { border-bottom: none; border-left: 4px solid transparent; text-align: left; padding: 15px 25px;}
+            #btn-silver.active { border-bottom: none; border-left-color: #94a3b8; }
+            #btn-gold.active { border-bottom: none; border-left-color: #eab308; }
+            #btn-platinum.active { border-bottom: none; border-left-color: #334155; }
+            .tab-content { padding: 30px 20px; }
+            .detail-grid { grid-template-columns: 1fr; gap: 30px;}
+            
+            /* Tambahan Responsive utk Portofolio */
+            .portfolio-grid { grid-template-columns: 1fr; }
+            .footer-container { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 0. NAVBAR -->
+    <nav class="navbar">
+        <a href="#" class="logo">VILLANKA REKATAMA</a>
+        <ul class="nav-links">
+            <li><a href="#tentang-kami">Tentang Kami</a></li>
+            <li><a href="#portofolio">Portofolio</a></li>
+            <li><a href="#katalog">Katalog</a></li>
+            <li><a href="#kontak">Kontak</a></li>
+        </ul>
+    </nav>
+
+    <!-- ================= 1. WELCOMING PAGE ================= -->
+    <header class="hero">
+        <div class="hero-content">
+            <p>KONTRAKTOR, ARSITEKTUR, DAN INTERIOR</p>
+            <h1>Wujudkan Hunian<br>Impian Anda</h1>
+            <p>Solusi Lengkap Bangun & Renovasi. Melayani Jasa Arsitek, Interior Design, & Kontraktor Bangunan dengan pengerjaan transparan dan profesional.</p>
+            <a href="#tentang-kami" class="btn">Mulai Jelajahi</a>
+        </div>
+    </header>
+
+    <!-- ================= 2. TENTANG KAMI ================= -->
+    <section id="tentang-kami" class="about-section">
+        <div class="about-container">
+            <div class="about-content">
+                <span class="sub-heading-left">Tentang Kami</span>
+                <h2>Villanka Rekatama</h2>
+                <p class="desc">Kami adalah mitra terpercaya dalam mewujudkan hunian dan ruang komersial impian Anda. Dengan mengintegrasikan layanan Arsitektur, Desain Interior, dan Kontraktor dalam satu atap, kami memastikan setiap proyek berjalan selaras—mulai dari garis pertama di atas kertas hingga peletakan batu terakhir. Fokus kami adalah menciptakan ruang yang tidak hanya estetis secara visual, tetapi juga fungsional dan memiliki durabilitas tinggi.</p>
+
+                <div class="address-block">
+                    <h3>Alamat Kantor</h3>
+                    <p>Jl. Mendut Utara 4 RT. 05 RW. 05<br>Kel. Manyaran<br>Kec. Semarang Barat</p>
+                    <ul class="contact-list">
+                        <li><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg> vilankarekatama@gmail.com</li>
+                        <li><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg> 0821-2805-8052</li>
+                        <li><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg> Whatsapp : 0821-2805-8052</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="about-image"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=1974" alt="Interior"></div>
+        </div>
+    </section>
+
+    <!-- ================= 3. KEUNGGULAN KAMI ================= -->
+    <section id="keunggulan" class="keunggulan-section">
+        <h2 class="section-title">Keunggulan Kami</h2>
+        <div class="features-grid-6">
+            <div class="feature-item"><h3>Tim Berpengalaman</h3><p>Arsitek dan desainer tersertifikasi dengan pengalaman 15+ tahun</p></div>
+            <div class="feature-item"><h3>Desain Custom</h3><p>Setiap desain disesuaikan dengan kebutuhan dan budget client</p></div>
+            <div class="feature-item"><h3>Garansi Revisi</h3><p>Revisi desain hingga client puas dengan hasil akhir</p></div>
+            <div class="feature-item"><h3>Harga Kompetitif</h3><p>Harga transparan dan bersaing dengan kualitas terjamin</p></div>
+            <div class="feature-item"><h3>Full Service</h3><p>Dari desain hingga pengawasan konstruksi, kami siap membantu</p></div>
+            <div class="feature-item"><h3>Konsultasi Gratis</h3><p>Konsultasi awal dan survey lokasi tanpa biaya</p></div>
+        </div>
+        <hr class="divider-line">
+        
+        <!-- BE NOTE: Angka statistik ini bisa ditarik dinamis dari setting website -->
+        <div class="stats-grid" id="statistik">
+            <div class="stat-item"><h3><span class="counter-num" data-target="15">0</span>+</h3><p>Tahun Pengalaman</p></div>
+            <div class="stat-item"><h3><span class="counter-num" data-target="200">0</span>+</h3><p>Proyek Selesai</p></div>
+            <div class="stat-item"><h3><span class="counter-num" data-target="200">0</span>+</h3><p>Klien Puas</p></div>
+            <div class="stat-item"><h3><span class="counter-num" data-target="100">0</span>%</h3><p>Garansi Revisi</p></div>
+        </div>
+    </section>
+
+    <!-- ================= PORTOFOLIO SECTION (SUDAH DIBIKINKAN DESAIN UTK BE) ================= -->
+    <section id="portofolio" class="portfolio-section">
+        <h2 class="section-title">Portofolio</h2>
+        
+        <!-- BE NOTE: LOOPING DATA PORTOFOLIO MULAI DARI SINI -->
+        <div class="portfolio-grid">
+            <div class="portfolio-card">
+                <div class="portfolio-image"><img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=2075" alt="Proyek 1"></div>
+                <div class="portfolio-info"><h3>Rumah Tropis Modern</h3><p>Semarang, 2023</p></div>
+            </div>
+            <div class="portfolio-card">
+                <div class="portfolio-image"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=2053" alt="Proyek 2"></div>
+                <div class="portfolio-info"><h3>Interior Minimalis Scandinavian</h3><p>Jakarta Selatan, 2023</p></div>
+            </div>
+            <div class="portfolio-card">
+                <div class="portfolio-image"><img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?q=80&w=2070" alt="Proyek 3"></div>
+                <div class="portfolio-info"><h3>Renovasi Fasad Klasik</h3><p>Surabaya, 2022</p></div>
+            </div>
+        </div>
+        <!-- BE NOTE: BATAS LOOPING DATA -->
+
+    </section>
+
+    <!-- ================= 4. KATALOG & HARGA ================= -->
+    <section id="katalog" class="katalog-section">
+        <div class="katalog-header">
+            <span class="sub-heading-center">LAYANAN KAMI</span>
+            <h2 class="section-title">Katalog & Harga</h2>
+            <p>Harga dapat disesuaikan dengan kompleksitas dan kebutuhan proyek.<br>Konsultasi gratis untuk mendapatkan penawaran terbaik.</p>
+        </div>
+
+        <div class="category-wrapper">
+            <h3 class="category-title">Jasa Desain</h3>
+            <div class="category-desc-box">
+                <p>Harga jasa arsitek dihitung berdasarkan perkiraan luas bangunan, yang dapat diperkirakan dari informasi kebutuhan ruangan. Kami akan memberikan estimasi luasan ideal bangunan pada pembicaraan awal. Standar kelengkapan gambar mengikuti keterangan yang kami sampaikan di bagian berikutnya, dan termasuk perhitungan Rencana Anggaran Biaya (RAB).</p>
+            </div>
+            
+            <!-- PRICING CARDS -->
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h4>Arsitektur</h4><div class="price">Rp 30.000/m2</div>
+                    <ul><li>Gambar Denah/Layout</li><li>Gambar Kerja Kontruksi Bangunan (Arsitektur, Struktur, MEP)</li><li>Desain Eksterior 3D Visual</li><li>RAB Pembangunan</li><li>Animasi 3D Fasad/Eksterior</li></ul>
+                </div>
+                <div class="pricing-card">  
+                    <h4>Interior</h4><div class="price">Rp 30.000/m2</div>
+                    <ul><li>Gambar Denah/Layout</li><li>Gambar Kerja Interior (Layout,Dekorasi,Furniture)</li><li>Desain Interior 3D Visual</li><li>RAB Pembangunan</li><li>Animasi 3D Interior</li></ul>
+                </div>
+                <div class="pricing-card">
+                    <h4>Building</h4><div class="price">Rp 50.000/m2</div>
+                    <ul><li>Gambar Denah/Layout</li><li>Gambar Kerja Kontruksi Bangunan (Arsitektur, Struktur, MEP)</li><li>Gambar Kerja Interior (Layout,Dekorasi,Furniture)</li><li>Desain Eksterior 3D Visual</li><li>Desain Interior 3D Visual</li><li>RAB Pembangunan</li><li>Animasi 3D Fasad/Eksterior</li><li>Animasi 3D Interior</li></ul>
+                </div>
+            </div>
+
+            <!-- PROSEDUR PEMESANAN -->
+            <div class="procedure-wrapper">
+                <h4 class="procedure-title">PROSEDUR PEMESANAN<span>JASA DESIGN</span></h4>
+                
+                <!-- Timeline Step 1 -->
+                <div class="procedure-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h5>PERTAMA</h5>
+                        <div class="termin">Termin 30%</div>
+                        <p>30% pembayaran dilakukan di awal setelah kontrak kerja dan sebagai awal dimulai pengerjaan perencanaan konsep, hasil dari desain denah akan kita ajukan ke klien untuk koreksi & permintaan persetujuan, tidak ada pembatasan sampai beberapa kali revisi, jika ada penyesuaian akan dikerjakan sampai benar-benar sesuai dengan keinginan klien.</p>
+                    </div>
+                </div>
+
+                <!-- Timeline Step 2 -->
+                <div class="procedure-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h5>KEDUA</h5>
+                        <div class="termin">Termin 60%</div>
+                        <p>60% pembayaran jika denah disetujui sepenuhnya & dimulai perencanaan tahap ke-2 pembuatan desain fasad/eksterior berupa visual gambar perspektif 3D, jika ada penyesuaian minor akan dilakukan sampai sesuai keinginan klien (desain fasad berdasarkan acuan denah disetujui sebelumnya & referensi style fasad rumah yang disukai)</p>
+                    </div>
+                </div>
+
+                <!-- Timeline Step 3 -->
+                <div class="procedure-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h5>KETIGA</h5>
+                        <div class="termin">Pelunasan</div>
+                        <p>100% pembayaran, dilakukan setelah proses usulan & revisi denah & fasad sebelumnya telah disetujui sepenuhnya dengan dikeluarkannya gambar denah & fasad final. Dimulai pembuatan gambar bestek arsitek & MEP, serta semua bonus yang telah tercantum pada kontrak sebelumnya (bonus gambar struktur, bonus RAB, bonus 3D Interior & Bonus gambar IMB).</p>
+                    </div>
+                </div>
+
+                <!-- Footer Text -->
+                <div class="procedure-footer">
+                    Pengiriman dokumen gambar desain rumah lengkap berupa bundel cetak kertas A3/ sesuai kebutuhan & softcopy flasdisk akan dikirim via-pos ke alamat klien, dan kontrak dinyatakan selesai, <span style="color: #ef4444; font-weight: bold;">**PADA PROSES PEMBANGUNAN BISA SELALU MENGHUBUNGI KAMI JIKA ADA KESULITAN PEMBACAAN GAMBAR TEKNIS.</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ================= 5. SIMULASI PERHITUNGAN JASA ================= -->
+    <section class="simulasi-section">
+        <h2 class="section-title">Simulasi Perhitungan Jasa</h2>
+        <div class="simulasi-card">
+            <div class="simulasi-block">
+                <p class="step-title">Menentukan Luas Bangunan (LB)</p>
+                <p class="step-text">Luas Bangunan (LB) Lantai 1 : 8x10 = 80 m2</p>
+                <p class="step-text">Luas Bangunan (LB) Lantai 2 : 8x10 = 80 m2</p>
+                <div class="step-result">Total Luas Bangunan (LB) = 160 m2</div>
+            </div>
+            <div class="simulasi-divider">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin: 0 15px;"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg>
+            </div>
+            <div class="simulasi-block">
+                <p class="step-title">Menentukan Biaya Jasa</p>
+                <p class="step-text">Misal Menggunakan PAKET ARSITEKTUR</p>
+                <div class="step-result highlight-result">Total Luas Bangunan (LB) = 160 m2 x 40.000 = Rp. 6.400.000,-</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 6. RINGKASAN PAKET KONSTRUKSI ================= -->
+    <section class="konstruksi-section">
+        <div class="category-wrapper" style="margin-bottom: 0;">
+            <h3 class="category-title">Paket Konstruksi</h3>
+            
+            <div class="pricing-grid">
+                <!-- Card SILVER -->
+                <div class="pricing-card card-silver">
+                    <h4>SILVER</h4><div class="price">Rp 3.5 JT/m2</div>
+                    <ul><li>1 Unit Bonus Kloset TOTO</li><li>1 Unit Kitchen Zink Valpra</li><li>Garansi Pekerjaan 3 Bulan</li><li>Desain Discount 30%</li></ul>
+                </div>
+                <!-- Card GOLD -->
+                <div class="pricing-card card-gold">
+                    <h4>GOLD</h4><div class="price">Rp 4 JT/m2</div>
+                    <ul><li>1 Unit Bonus Kloset TOTO</li><li>1 Unit Kitchen Zink Valpra</li><li>1 Unit Waterheater 30L Ariston</li><li>Garansi Pekerjaan 3 Bulan</li><li>Desain Discount 50%</li><li>Negotiable</li></ul>
+                </div>
+                <!-- Card PLATINUM -->
+                <div class="pricing-card card-platinum">
+                    <h4>PLATINUM</h4><div class="price">Rp 5.5 JT/m2</div>
+                    <ul><li>2 Unit Bonus Kloset TOTO</li><li>1 Unit Waterheater 50L Aristo</li><li>1 Unit Doble Kitchen Zink Valpra</li><li>1 Unit AC Daikin 1PK</li><li>Garansi Pekerjaan 3 Bulan</li><li>Desain Discount 60%</li><li>Negotiable</li></ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 7. DETAIL MATERIAL KONSTRUKSI (TABS) ================= -->
+    <section class="detail-konstruksi-section">
+        
+        <div class="tabs-container">
+            <!-- TABS HEADER -->
+            <div class="tabs-header">
+                <button class="tab-btn active" id="btn-silver" onclick="openTab('tab-silver', this)">PAKET SILVER</button>
+                <button class="tab-btn" id="btn-gold" onclick="openTab('tab-gold', this)">PAKET GOLD</button>
+                <button class="tab-btn" id="btn-platinum" onclick="openTab('tab-platinum', this)">PAKET PLATINUM</button>
+            </div>
+
+            <!-- ================= ISI TAB: SILVER ================= -->
+            <div id="tab-silver" class="tab-content active">
+                <div class="detail-grid">
+                    <!-- Kolom 1 -->
+                    <div class="detail-item"><h5>Struktur</h5>
+                        <ul><li>Pondasi Batu Kali</li><li>Sloof Besi D10 SNI</li><li>Kolom Besi D10 SNI</li><li>Ring Balok Besi D10-D8 SNI</li><li>Beton Mutu K175</li></ul>
+                    </div>
+                    <div class="detail-item"><h5>Dinding</h5>
+                        <ul><li>Bata Merah</li><li>Plaster/Acian</li><li>Semen Dynamix</li></ul>
+                    </div>
+                    <div class="detail-item"><h5>Lantai</h5>
+                        <ul><li>Granit 60x60 Standard</li><li>Keramik KM 25x25 Standard</li><li>Dinding Keramik KM 25x40 Standard</li></ul>
+                    </div>
+
+                    <!-- Kolom 2 -->
+                    <div class="detail-item"><h5>Pintu & Jendela</h5>
+                        <ul><li>Pintu Meranti/Setara</li><li>Jendela Meranti/Setara</li><li>Pintu KM PVC Standard</li></ul>
+                    </div>
+                    <div class="detail-item"><h5>Atap</h5>
+                        <ul><li>Rangka Baja Ringan</li><li>Genteng Morando/Setara</li><li>Lisplank 20cm</li></ul>
+                    </div>
+                    <div class="detail-item"><h5>Plafond</h5>
+                        <ul><li>Gypsum Indoboard/Setara</li><li>Rangka Besi Hollow</li><li>Model Flat Ceiling</li></ul>
+                    </div>
+
+                    <!-- Kolom 3 -->
+                    <div class="detail-item"><h5>Pengecatan</h5>
+                        <ul><li>Cat Interior Jotun/Setara</li><li>Cat Exterior Jotun/Setara</li></ul>
+                    </div>
+                    <div class="detail-item"><h5>Sanitair & Pemipaan</h5>
+                        <ul><li>Kloset Jongkok American St</li><li>Hand Shower Onda/Setara</li><li>Keran KM Onda/Setara</li><li>Pemipaan Air Bersih & Kotor</li><li>Pipa Wavin/Rucika</li></ul>
+                    </div>
+                    <div class="detail-item"><h5>Listrik</h5>
+                        <ul><li>Kabel NYM 3x2.5 & 3x1.5</li><li>Stop Kontak Brocco/Setara</li><li>Saklar Lampur Brocco/Setara</li><li>Panel Listrik Brocco/Setara</li></ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= ISI TAB: GOLD ================= -->
+            <div id="tab-gold" class="tab-content">
+                <div class="detail-grid">
+                    <!-- Kolom 1 -->
+                    <div class="detail-item"><h5>Struktur</h5>
+                        <ul><li>Pondasi Batu Kali</li><li>Cakar Ayam</li><li>Sloof Besi D10-D12 SNI</li><li>Kolom Besi D10-D12 SNI</li><li>Ring Balok Besi D10-D12 SNI</li><li>Beton Mutu K225</li></ul>
+                    </div>
+                    <div class="detail-item"><h5>Dinding</h5>
+                        <ul><li>Bata Merah/Hebel</li><li>Plaster/Acian</li><li>Semen Dynamix</li></ul>
+                    </div>
+                    <div class="detail-item"><h5>Lantai</h5>
+                        <ul><li>Granit 60x60 Indogress/Setara</li><li>Keramik KM 30x30 Kia/Setara</li><li>Dinding KM 30x60 Kia/Setara</li></ul>
+                    </div>
+
+                    <!-- Kolom 2 -->
+                    <div class="detail-item"><h5>Pintu & Jendela</h5>
+                        <ul><li>Pintu Borneo/Setara</li><li>Jendela Borneo/Alumunium</li><li>Pintu KM Alumunium/UPVC</li></ul>
+                    </div>
+                    <div class="detail-item"><h5>Atap</h5>
+                        <ul><li>Rangka Atap Baja Ringan</li><li>Genteng Beton Cisangkan</li><li>Lisplank 30cm</li></ul>
+                    </div>
+                    <div class="detail-item"><h5>Plafond</h5>
+                        <ul><li>Gypsum Jayaboard/Setara</li><li>Rangka Besi Hollow</li><li>Model Drop Ceiling</li></ul>
+                    </div>
+
+                    <!-- Kolom 3 -->
+                    <div class="detail-item"><h5>Pengecatan</h5>
+                        <ul><li>Cat Interior Dulux/Setara</li><li>Cat Exterior Dulux/Setara</li></ul>
+                    </div>
+                    <div class="detail-item"><h5>Sanitair & Pemipaan</h5>
+                        <ul><li>Kloset Jongkok Toto/Setara</li><li>Hand Shower Wasser/Setara</li><li>Keran KM Wasser/Setara</li><li>Pemipaan Air Bersih & Kotor</li><li>Pipa Wavin/Rucika</li></ul>
+                    </div>
+                    <div class="detail-item"><h5>Listrik</h5>
+                        <ul><li>Kabel NYM Eterna</li><li>Stop Kontak Philips/Setara</li><li>Saklar Lampur Philips/Setara</li><li>Panel Listrik Philips/Setara</li></ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= ISI TAB: PLATINUM ================= -->
+            <div id="tab-platinum" class="tab-content">
+                <div class="detail-grid">
+                    <!-- Kolom 1 -->
+                    <div class="detail-item"><h5>Struktur</h5>
+                        <ul><li>Pondasi Batu Kali</li><li>Sloof Besi D12 SNI</li><li>Kolom Besi D12 SNI</li><li>Ring Balok Besi D10-D12 SNI</li><li>Beton Mutu K175</li></ul>
+                    </div>
+                    <div class="detail-item"><h5>Dinding</h5>
+                        <ul><li>Bata Merah/Hebel</li><li>Plaster/Acian</li><li>Semen Tiga Roda</li></ul>
+                    </div>
+                    <div class="detail-item"><h5>Lantai</h5>
+                        <ul><li>Granit 60x120 Essenza/Setara</li><li>Keramik KM 60x60 Roman/Setara</li><li>Dinding KM Roman/Setara</li></ul>
+                    </div>
+
+                    <!-- Kolom 2 -->
+                    <div class="detail-item"><h5>Pintu & Jendela</h5>
+                        <ul><li>Pintu Kayu Jati/Setara</li><li>Jendela Jati/Setara</li><li>Pintu KM UPVC</li></ul>
+                    </div>
+                    <div class="detail-item"><h5>Atap</h5>
+                        <ul><li>Rangka Baja Ringan</li><li>Genteng Keramik Kanmuri/Setara</li><li>Lisplank 30cm Exp. Conwood</li></ul>
+                    </div>
+                    <div class="detail-item"><h5>Plafond</h5>
+                        <ul><li>PVC/WPC/Conwood</li><li>Rangka Besi Hollow</li><li>Model Custom</li></ul>
+                    </div>
+
+                    <!-- Kolom 3 -->
+                    <div class="detail-item"><h5>Pengecatan</h5>
+                        <ul><li>Cat Interior Dulux Premium/Setara</li><li>Cat Exterior Dulux Premium/Setara</li></ul>
+                    </div>
+                    <div class="detail-item"><h5>Sanitair & Pemipaan</h5>
+                        <ul><li>Kloset Jongkok Kohler/Setara</li><li>Hand Shower Toto/Setara</li><li>Keran KM Toto/Setara</li><li>Pemipaan Air Bersih & Kotor</li><li>Pipa Wavin/Rucika</li></ul>
+                    </div>
+                    <div class="detail-item"><h5>Listrik</h5>
+                        <ul><li>Kabel NYM Supreme/Setara</li><li>Stop Kontak Schneider/Setara</li><li>Saklar Lampur Schneider/Setara</li><li>Panel Listrik Schneider/Setara</li></ul>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 8. CTA SECTION -->
+    <section class="cta-section">
+        <div class="cta-box">
+            <h2>Butuh Konsultasi?</h2>
+            <p>Hubungi kami untuk konsultasi gratis dan dapatkan penawaran terbaik sesuai kebutuhan proyek Anda.</p>
+            <a href="https://wa.me/6282128058052" class="cta-btn" style="background: #fff; color: #1A2035; padding: 15px 30px; border-radius: 5px; font-weight: 700; text-decoration: none;">Hubungi via WhatsApp</a>
+        </div>
+    </section>
+
+    <!-- 9. FOOTER & CONTACT DETAIL -->
+    <footer id="kontak" class="footer-section">
+        <div class="footer-container">
+            <div class="footer-info">
+                <!-- BE NOTE: Mengubah <hspan> yang tadinya salah ketik menjadi <span> -->
+                <span style="color: #94a3b8; text-transform: uppercase; letter-spacing: 2px; font-size: 0.9rem; font-weight: 600; display: block; margin-bottom: 15px;">HUBUNGI KAMI</span>
+                <h2>Mari Wujudkan<br>Proyek Impian Anda</h2>
+                <p class="desc">Siap mewujudkan hunian atau ruang kerja impian Anda? Hubungi kami untuk konsultasi gratis dan dapatkan penawaran terbaik.</p>
+                <ul class="contact-details">
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path></svg><div class="text"><h4>Email</h4><p>vilankarekatama@gmail.com</p></div></li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg><div class="text"><h4>Telepon / WhatsApp</h4><p>0821-2805-8052</p></div></li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path></svg><div class="text"><h4>Alamat</h4><p>Jl. Mendut Utara 4 RT. 05 RW. 05, Semarang Barat</p></div></li>
+                </ul>
+            </div>
+            <div class="footer-form">
+                <div class="contact-form-card">
+                    
+                    <!-- BE NOTE: Penambahan Atribut pada form untuk dikoneksikan ke Database -->
+                    <form action="/proses-kontak" method="POST">
+                        <div class="form-group">
+                            <label for="nama">Nama Lengkap</label>
+                            <input type="text" id="nama" name="nama" placeholder="Nama Anda" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" placeholder="email@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="pesan">Pesan</label>
+                            <textarea id="pesan" name="pesan" placeholder="Ceritakan proyek Anda..." required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">Kirim Pesan</button>
+                    </form>
+                    <!-- BE NOTE END -->
+
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="footer-logo">VILANKA REKATAMA</div>
+            <div class="copyright">© 2026 Vilanka Architecture. Hak Cipta Dilindungi.</div>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script>
+        // Script Animasi Counter Angka
+        document.addEventListener("DOMContentLoaded", () => {
+            const counters = document.querySelectorAll('.counter-num');
+            const speed = 40; 
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        counters.forEach(counter => {
+                            const updateCount = () => {
+                                const target = +counter.getAttribute('data-target');
+                                const count = +counter.innerText;
+                                const inc = target / speed;
+                                if (count < target) {
+                                    counter.innerText = Math.ceil(count + inc);
+                                    setTimeout(updateCount, 25);
+                                } else {
+                                    counter.innerText = target;
+                                }
+                            };
+                            updateCount();
+                        });
+                        observer.disconnect(); 
+                    }
+                });
+            }, { threshold: 0.6 }); 
+            const statsSection = document.getElementById('statistik');
+            if(statsSection) { observer.observe(statsSection); }
+        });
+
+        // Script untuk Ganti Tab Detail Konstruksi (Membuka Silver/Gold/Platinum)
+        function openTab(tabId, btnElement) {
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => { content.classList.remove('active'); });
+
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(button => { button.classList.remove('active'); });
+
+            document.getElementById(tabId).classList.add('active');
+            btnElement.classList.add('active');
+        }
+    </script>
+</body>
+</html>
